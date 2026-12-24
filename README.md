@@ -1,53 +1,55 @@
 # Tokens Train
 
-Синхронизируйте переменные Figma с CSS в обе стороны. Если дизайнер изменил цвет в макете, а разработчик поправил радиус в коде, можно отправить цвет в CSS и принять радиус в Figma за одно сравнение. Для каждого токена вы решаете, какое значение сохранить.
+**English** · [Русский](./README.ru.md)
 
-**[Скачать Tokens Train Local для Windows (.exe)](https://github.com/osvalduix/tokens-train/releases/latest/download/Tokens-Train-Local.exe)** · [Релизы и контрольные суммы](https://github.com/osvalduix/tokens-train/releases) · [История изменений](./CHANGELOG.md)
+Sync Figma variables and CSS custom properties in both directions. If a designer changes a color in Figma and a developer changes a radius in CSS, you can keep both edits in one review. Choose which value to use for each token or skip it.
 
-> **Плагин Tokens Train пока не опубликован в Figma Community.** После публикации ссылка появится здесь. Для сравнения с переменными Figma потребуется сам плагин.
+**[Download Tokens Train Local for Windows (.exe)](https://github.com/osvalduix/tokens-train/releases/latest/download/Tokens-Train-Local.exe)** · [Releases and checksums](https://github.com/osvalduix/tokens-train/releases) · [Changelog](./CHANGELOG.md)
 
-[Конфиденциальность](./PRIVACY.md) · [Безопасность и отзыв доступа](./SECURITY.md) · [Поддержка](https://github.com/osvalduix/tokens-train/issues)
+> **The Tokens Train plugin is not yet available in Figma Community.** We'll add the link here when it launches. The Windows app requires the separate Figma plugin to compare variables.
 
-## Первый запуск
+[Privacy](./PRIVACY.md) · [Security and access revocation](./SECURITY.md) · [Support](https://github.com/osvalduix/tokens-train/issues)
 
-Для быстрого старта откройте документ с локальными переменными Figma. На вкладке **Создать CSS** просмотрите и скачайте `tokens.css`. Для проверки измените значение в копии файла и откройте её через **Локальный файл → Открыть CSS**. Выберите направление переноса у нужной строки. Исходный файл на диске останется без изменений.
+## Quick start
 
-## Что понадобится
+Open a Figma file with local variables. Select **Generate CSS**, review the preview and download `tokens.css`. Change a value in a copy and select **Local file → Open CSS**. Choose which way to sync each difference. The original file on disk stays untouched.
 
-| Где лежит CSS | Что установить | Как работает синхронизация |
+## Choose a workflow
+
+| Workflow | What you need | How it works |
 | --- | --- | --- |
-| Выгрузка CSS | Только плагин | Копирование или скачивание без учётной записи GitHub. |
-| Разовый импорт на macOS и Windows | Только плагин | Открывается копия, изменения в CSS скачиваются отдельным файлом. |
-| Автоматическое сравнение на Windows | Плагин **Tokens Train** и приложение **Tokens Train Local (TTL)** для Windows | Плагин автоматически показывает различия. Вы подтверждаете запись вручную. |
-| В репозитории GitHub | Только плагин **Tokens Train** | Плагин читает CSS из выбранной ветки и записывает изменения коммитом. Автосинхронизация включается отдельно. |
+| Export CSS | Plugin only | Copy or download CSS without a GitHub account. |
+| Manual import on macOS or Windows | Plugin only | Compare a copy and download your CSS edits as a separate file. |
+| Live comparison on Windows | Plugin and **Tokens Train Local (TTL)** | Changes appear automatically. You confirm writes. |
+| GitHub | Plugin only | Read CSS from a branch and commit updates. Auto-sync is optional. |
 
-**Tokens Train** сопоставляет локальные переменные Figma с CSS-свойствами, показывает изменения и отмечает конфликты. **TTL** даёт плагину доступ к одному выбранному CSS-файлу на компьютере. Для локальной работы аккаунт GitHub не нужен.
+Tokens Train matches local Figma variables to CSS custom properties and flags conflicts. TTL gives the plugin access to one CSS file you select. Local workflows require no GitHub account.
 
-## Установка плагина
+## Install the plugin
 
-Если у вас уже есть сборка Tokens Train, подключите её в Figma Desktop.
+If you already have a development build, load it in Figma Desktop.
 
-1. Распакуйте архив в постоянную папку. Оставьте `manifest.json`, `code.js` и `ui.html` вместе.
-2. В Figma Desktop откройте **Plugins → Development → Import plugin from manifest…** и выберите `manifest.json`.
-3. Откройте макет с локальными переменными и запустите **Plugins → Development → Tokens Train**.
+1. Extract the archive to a permanent folder. Keep `manifest.json`, `code.js` and `ui.html` together.
+2. Choose **Plugins → Development → Import plugin from manifest…** and select `manifest.json`.
+3. Open a file with local variables and choose **Plugins → Development → Tokens Train**.
 
-## Файл без подключения
+## Work with a file manually
 
-Загрузите CSS в UTF-8 до 1 МБ. После изменений на диске выберите файл ещё раз. При переносе правок из Figma скачайте обновлённую копию. При переносе из CSS плагин меняет существующие переменные Figma. Проверьте результат перед заменой рабочего файла.
+Open a UTF-8 CSS file up to 1 MB. Reopen it after saving changes on disk. When sending Figma values to CSS, download the updated copy and review it before replacing your original. When sending CSS values to Figma, the plugin updates existing variables.
 
-## Дополнительное приложение для Windows
+## Connect the optional Windows app
 
-1. [Скачайте TTL для Windows](https://github.com/osvalduix/tokens-train/releases/latest/download/Tokens-Train-Local.exe) и запустите `Tokens-Train-Local.exe`. Установка и права администратора не требуются.
-2. Нажмите **Выбрать CSS…** и укажите файл проекта, например `tokens.css`.
-3. Нажмите **Создать код**, затем значок копирования. Одноразовый код действует пять минут.
-4. В плагине откройте **Локальный файл**, вставьте код и нажмите **Подключить**. Проверьте путь к файлу. Через TTL за один раз можно записать не более 4096 правок в CSS.
-5. Сохраните правки в редакторе кода или измените переменную в Figma. Пока вкладка открыта, список обновляется примерно раз в 1,5 секунды. Кнопка **Сравнить** запускает проверку сразу.
+1. [Download TTL for Windows](https://github.com/osvalduix/tokens-train/releases/latest/download/Tokens-Train-Local.exe) and run `Tokens-Train-Local.exe`. No installation or administrator privileges are required.
+2. Click **Select CSS…** and choose a file such as `tokens.css`.
+3. Click **Generate code** and copy the single-use code. It expires after five minutes.
+4. In the plugin, open **Local file**, paste the code and click **Connect**. Check the file path. TTL accepts up to 4,096 CSS edits per write.
+5. Save a change in your editor or edit a Figma variable. With the tab open, the list refreshes about every 1.5 seconds. Click **Compare** to check immediately.
 
-По умолчанию TTL разрешает только чтение. Чтобы записывать значения из Figma на диск, после подключения включите **Разрешить запись токенов до выхода из приложения**. При следующем запуске путь и подключение сохранятся, а запись снова будет выключена.
+TTL starts in read-only mode. To write Figma values to disk, enable **Allow token writes until I quit the app** after pairing. On restart, TTL remembers the file and pairing but resets write access.
 
-## Первое сравнение
+## Try a comparison
 
-Создайте в Figma числовую переменную `radius/card` со значением `18`. В тестовом CSS-файле задайте для неё другое значение.
+Create a number variable named `radius/card` in Figma and set it to `18`. Give it a different value in a test CSS file.
 
 ```css
 :root {
@@ -55,38 +57,38 @@
 }
 ```
 
-В карточке `--radius-card` выберите одно из трёх действий.
+Choose an action for `--radius-card`.
 
-| Действие | Результат после подтверждения |
+| Action | Result after confirmation |
 | --- | --- |
-| **Figma → CSS** | В CSS появится `--radius-card: 18px;`. |
-| **CSS → Figma** | В Figma значение `radius/card` станет `24`. |
-| **Пропустить** | Оба значения останутся прежними. |
+| **Figma → CSS** | CSS gets `--radius-card: 18px;`. |
+| **CSS → Figma** | The Figma variable `radius/card` becomes `24`. |
+| **Skip** | Both values stay unchanged. |
 
-Проверьте счётчики и подтвердите выбранные изменения. Изначально все строки пропущены. Если обе стороны изменили один токен с момента последнего совпадения, плагин покажет конфликт и предложит выбрать источник.
+Review the counts and confirm your choices. All rows start skipped in manual review. If both sides changed the same token since the last match, the plugin flags a conflict so you can choose the source.
 
-## GitHub
+## Connect GitHub
 
-1. Откройте вкладку **GitHub**. Введите репозиторий в формате `owner/repo`, ветку и путь к CSS от корня репозитория, например `src/styles/tokens.css`.
-2. Для сравнения с публичным файлом ключ не нужен. Для приватного репозитория укажите ключ с правом чтения содержимого и включите **Использовать ключ и для чтения**.
-3. Для записи создайте [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) с доступом к нужному репозиторию и правом **Contents → Read and write**. Вставьте ключ в плагин. Он хранится только во время сеанса.
-4. Нажмите **Сравнить**, выберите направления и нажмите **Применить**. Изменения CSS попадут коммитом в указанную ветку. Для первой проверки удобно использовать отдельную ветку.
+1. Open **GitHub**. Enter the repository as `owner/repo`, a branch and a path relative to the repository root, such as `src/styles/tokens.css`.
+2. Public files can be read without a token. For private files, provide a token with read access to repository contents and enable **Use this token for reading too**.
+3. To commit, create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) scoped to the selected repository with **Contents → Read and write**. Paste it into the plugin. It stays in memory for this session only.
+4. Click **Compare**, choose directions and click **Apply**. The plugin commits CSS changes to the selected branch. Try a separate branch first.
 
-> **Автосинхронизация GitHub** доступна после полного совпадения значений. Пока плагин открыт, она может сама менять переменные Figma и создавать коммиты. Чтобы остановить её, снимите флажок или закройте плагин.
+> **GitHub auto-sync** becomes available once all values match. While the plugin is open, it can update Figma variables and create commits automatically. Clear the checkbox or close the plugin to stop it.
 
-## Как подготовить токены
+## Prepare your tokens
 
-- Плагин обновляет существующие переменные типов `COLOR` и `FLOAT`. Он не создаёт, не удаляет и не переименовывает токены.
-- В **Web Code Syntax** можно указать `var(--radius-card)` или `--radius-card`. Если поле пустое, плагин заменяет пробелы и косые черты в имени переменной дефисами.
-- Поддерживаются HEX-цвета с альфа-каналом и без него, числа, значения в `px` и простые ссылки `var(--token)`. Значения в `rem`, выражения `calc()` и градиенты не преобразуются.
-- Для одной темы используйте `:root` и оставьте поле тёмной темы пустым. Для режимов **Light** и **Dark** или **Светлая** и **Тёмная** укажите в настройках точный селектор тёмной темы из CSS, например `[data-theme="dark"]`.
-- Используйте файл в UTF-8 размером до 1 МБ. Для TTL выберите обычный файл на локальном диске без символических ссылок.
+- The plugin updates existing `COLOR` and `FLOAT` variables. It does not create, delete or rename tokens.
+- In **Web Code Syntax**, use `var(--radius-card)` or `--radius-card`. If left blank, spaces and slashes in variable names become hyphens.
+- Supported values include HEX colors with or without alpha, numbers, `px` and simple `var(--token)` references. The plugin does not convert `rem`, `calc()` or gradients.
+- For a single theme, use `:root` and leave the dark theme field blank. For **Light** and **Dark** modes (also **Светлая** and **Тёмная**), enter the exact dark selector from your CSS, such as `[data-theme="dark"]`.
+- Use UTF-8 files up to 1 MB. For TTL, select a regular file on a local fixed drive without symbolic links.
 
-## Подключение и обновления
+## Connection and updates
 
-- **Зелёная точка** в шапке плагина означает, что TTL ответил на запрос. Если подключения нет, проверьте, запущено ли приложение и выбран ли нужный файл.
-- **Обновить TTL** скачивает новую версию. Выйдите из старой через меню в системном трее и запустите скачанный файл. Крестик только сворачивает приложение в трей.
-- **Разорвать связь** в плагине отзывает доступ у запущенного TTL версии 0.8.2 или новее. Если подтверждения нет, повторите действие или нажмите **Отозвать доступ** в самом приложении.
-- **Ошибка в CSS** отображается в карточке токена. Исправьте значение в редакторе или выберите **Восстановить из Figma**, если эта команда доступна.
+- A **green dot** means TTL responded. If disconnected, check that TTL is running and the correct file is selected.
+- **Update TTL** downloads the new version. Quit the old version from the system tray and run the download. Closing the window minimizes it to the tray.
+- **Disconnect** revokes access when TTL 0.8.2 or later is running. If you get no confirmation, retry or use **Revoke access** in TTL.
+- **CSS errors** appear on the affected token. Fix the value in your editor or restore it from Figma when available.
 
-TTL принимает соединения только на этом компьютере через `127.0.0.1:47832`. Подключённый плагин получает путь и полное содержимое выбранного CSS, поэтому лучше хранить токены в отдельном файле. Текущая сборка Windows не имеет цифровой подписи. Сверить SHA-256 можно на [странице последнего релиза](https://github.com/osvalduix/tokens-train/releases/latest).
+TTL listens only on this computer at `127.0.0.1:47832`. The paired plugin receives the full path and contents of the selected CSS file. Keep tokens in a separate file. The Windows build is unsigned. Verify its SHA-256 against the [latest release](https://github.com/osvalduix/tokens-train/releases/latest).

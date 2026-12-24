@@ -1,36 +1,38 @@
-# Tokens Train · История изменений
+# Tokens Train · Changelog
 
-Здесь собраны основные изменения плагина Tokens Train и приложения Tokens Train Local (TTL) для Windows. [Скачать TTL](https://github.com/osvalduix/tokens-train/releases/latest/download/Tokens-Train-Local.exe) · [Все релизы приложения](https://github.com/osvalduix/tokens-train/releases)
+**English** · [Русский](./CHANGELOG.ru.md)
 
-## Плагин v0.8.3–0.8.4 · Экспорт и ручной импорт CSS
+Highlights from the Tokens Train Figma plugin and Tokens Train Local (TTL) for Windows. [Download TTL](https://github.com/osvalduix/tokens-train/releases/latest/download/Tokens-Train-Local.exe) · [All app releases](https://github.com/osvalduix/tokens-train/releases)
 
-- Из локальных цветов и чисел Figma можно создать `tokens.css`, сохранив ссылки между токенами и значения светлой и тёмной тем.
-- На вкладке «Локальный файл» можно сравнить копию CSS с переменными Figma без GitHub и TTL. Выбранные значения можно перенести в Figma или скачать обновлённый CSS отдельным файлом. Исходный файл остаётся без изменений.
+## Plugin v0.8.3–0.8.4 · CSS export and manual import
 
-## Плагин и TTL v0.8.0–0.8.2 · Управление доступом и локализация
+- Generate `tokens.css` from local Figma colors and numbers while preserving token references and light and dark theme values.
+- Open a CSS copy in **Local file** without GitHub or TTL. Apply selected values to Figma or download a separate updated file. The original stays untouched.
 
-- В версии 0.8.2 команда «Разорвать связь» в плагине отзывает ключ у запущенного TTL и отключает запись. Если приложение недоступно, плагин сообщает, что отзыв не подтверждён.
-- TTL очищает скопированный код подключения после использования или через 60 секунд, если содержимое буфера обмена не изменилось.
-- При превышении лимита в 4096 локальных правок плагин сохраняет выбор. Можно уменьшить число правок и повторить запись.
-- В плагине и приложении можно выбрать русский или английский язык.
+## Plugin and TTL v0.8.0–0.8.2 · Access controls and localization
 
-## v0.7 · Автоматическое сравнение и обновления TTL
+- In 0.8.2, **Disconnect** revokes the pairing key and disables writes in the running app. If TTL is unavailable, the plugin warns that revocation is unconfirmed.
+- TTL clears the copied pairing code after use or after 60 seconds if the clipboard has not changed.
+- If you exceed 4,096 local edits in one write, the plugin keeps your selections so you can reduce the batch and retry.
+- Both the plugin and the Windows app support English and Russian.
 
-- На вкладке «Локальный файл» плагин отслеживает изменения в Figma и сохранённом CSS. Если значение изменилось, выбор сбрасывается только для этого токена. Запись требует подтверждения.
-- Плагин проверяет наличие новых версий TTL на GitHub и предлагает скачать обновление.
+## v0.7 · Live comparison and TTL updates
 
-## v0.6 · Приложение для Windows и проверка значений
+- The **Local file** tab tracks edits in Figma and saved CSS. Only the changed token loses its previous selection. Writing still requires confirmation.
+- The plugin checks GitHub for new TTL releases and offers to download updates.
 
-- Приложение для Windows заменило запуск локального помощника через командный файл. Подключение по одноразовому коду даёт доступ к одному выбранному CSS-файлу. Запись нужно разрешать при каждом запуске приложения.
-- При ошибках в цветах, числах и ссылках плагин показывает строку CSS и блокирует перенос некорректных значений в Figma. Для поддерживаемых ошибок можно восстановить значение из Figma.
-- В версии 0.6.4 Flow · CSS Sync и Flow Companion получили названия Tokens Train и Tokens Train Local. Настройки и подключение сохранились.
+## v0.6 · Windows app and value validation
 
-## v0.4–0.5 · Локальные файлы
+- The Windows app replaced the command file. A single-use code pairs the plugin with one selected CSS file. Writes require permission each time the app starts.
+- For invalid colors, numbers and references, the plugin identifies the CSS line and blocks the import of invalid values into Figma. You can restore supported values from Figma.
+- In 0.6.4, Flow · CSS Sync and Flow Companion became Tokens Train and Tokens Train Local. Existing settings and pairings carried over.
 
-- Появилась двусторонняя синхронизация с локальным CSS и отдельная история сравнений для GitHub и локального файла.
-- Плагин начал обнаруживать сохранённые в редакторе изменения. Для записи в локальный файл добавили ручное подтверждение.
-- В версии 0.5 появилась возможность работать с копией CSS без локального сервера.
+## v0.4–0.5 · Local files
 
-## v0.3.0 · Выбор направления для каждого токена
+- Two-way sync came to local CSS, with separate comparison histories for GitHub and local files.
+- The plugin started detecting saved edits from code editors. Local writes gained a manual confirmation step.
+- Version 0.5 introduced working with a CSS copy without a local server.
 
-Плагин разделяет изменения в Figma, изменения в CSS и конфликты. За одно сравнение можно отправить одни значения в CSS, перенести другие в Figma и пропустить остальные.
+## v0.3.0 · Per-token direction
+
+The plugin groups changes by source and flags conflicts. In one review you can send some values to CSS, bring others into Figma and skip the rest.

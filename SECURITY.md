@@ -1,35 +1,35 @@
-# Tokens Train · Безопасность
+# Tokens Train · Security
 
-## Как сообщить о проблеме
+**English** · [Русский](./SECURITY.ru.md)
 
-Если доступна кнопка **Report a vulnerability** в [разделе Security](https://github.com/osvalduix/tokens-train/security), отправьте приватное сообщение через GitHub.
+## Report a vulnerability
 
-Если такой кнопки нет, [создайте обычное обращение](https://github.com/osvalduix/tokens-train/issues/new) с заголовком **Запрос приватного контакта** и одним предложением «Хочу связаться с автором по вопросу безопасности». Не публикуйте подробностей проблемы. Дождитесь приватного канала от владельца репозитория.
+If **Report a vulnerability** is available on the [Security tab](https://github.com/osvalduix/tokens-train/security), use it to send a private report through GitHub.
 
-В приватном сообщении укажите версию плагина, версию TTL, операционную систему, используемый клиент Figma и наблюдаемый эффект. Удалите из примеров ключи, одноразовые коды, имена пользователей, пути и данные реальных проектов. Не отправляйте рабочие файлы настроек.
+Otherwise, [open a public issue](https://github.com/osvalduix/tokens-train/issues/new) titled **Private contact requested**. Write only “I would like to contact the maintainer about a security issue.” Keep all details private and wait for the repository owner to provide a private channel.
 
-**English.** Use **Report a vulnerability** on the [Security tab](https://github.com/osvalduix/tokens-train/security) if available. Otherwise, open a public issue titled **Private contact requested** with no technical details. Wait for a private channel from the repository owner. Never post credentials, pairing codes or private project data.
+In your private report, include the plugin and TTL versions, operating system, Figma client and observed impact. Remove credentials, pairing codes, usernames, paths and real project data from examples. Never send live settings files.
 
-## Границы доступа
+## What can access your data
 
-- Генерация CSS и ручная работа с копией файла выполняются в плагине. Для этих действий не требуется приложение Windows.
-- Для GitHub используйте ключ fine-grained с доступом только к нужному репозиторию. Для приватного чтения достаточно Contents → Read. Для записи требуется Contents → Read and write. Первую проверку проводите в отдельной ветке. Автосинхронизация может создавать коммиты без дополнительного подтверждения каждого изменения.
-- Дополнительное приложение TTL для Windows слушает только локальный интерфейс. Оно работает с одним выбранным CSS-файлом на фиксированном диске. Подключённый плагин получает весь CSS и путь. Храните токены в отдельном файле без конфиденциальных сведений.
-- Одноразовый код и постоянный ключ связи различаются. Запись разрешается отдельно до выхода из TTL. Меняя файл или создавая новую привязку, проверьте состояние разрешения заново. Перед записью сверяется версия файла. Сохраняйте резервную копию важных данных.
-- Хранение настроек и передача данных описаны в [политике конфиденциальности](./PRIVACY.md). Защита локальных настроек зависит также от безопасности учётной записи Windows и клиента Figma.
+- The plugin generates CSS and handles manual file copies without the Windows app.
+- Use a fine-grained GitHub token scoped to the repository you need. Private reads require **Contents → Read**. Commits require **Contents → Read and write**. Test on a separate branch first. Auto-sync can commit changes without asking for each one.
+- The optional Windows app listens only on the loopback interface. It works with one selected CSS file on a fixed local drive. The paired plugin receives the full CSS and file path. Keep tokens in a separate file free of confidential data.
+- The single-use code and persistent pairing key are separate. Write permission lasts until TTL quits. Check it again after changing files or pairing again. TTL checks the file version before writing. Back up important data.
+- The [privacy policy](./PRIVACY.md) explains storage and data transfers. Local settings also depend on the security of your Windows account and Figma client.
 
-## Если ключ попал к постороннему
+## If a credential is exposed
 
-1. Для GitHub немедленно отзовите ключ в [настройках доступа](https://github.com/settings/personal-access-tokens), отключите автоматическую синхронизацию и проверьте последние коммиты.
-2. Для локального подключения нажмите **Отозвать доступ** в TTL. Кнопка **Разорвать связь** в плагине также запрашивает отзыв у работающего TTL версии 0.8.2 или новее. Без подтверждения считайте отзыв незавершённым. Выход из TTL останавливает локальный сервис, но сам по себе не аннулирует сохранённую привязку.
-3. Проверьте CSS и историю документа Figma. Создавайте новую привязку только на доверенном устройстве.
+1. For GitHub, immediately revoke the token in [access settings](https://github.com/settings/personal-access-tokens), turn off auto-sync and review recent commits.
+2. For local access, click **Revoke access** in TTL. **Disconnect** in the plugin also requests revocation from a running TTL 0.8.2 or later. Treat revocation as incomplete until confirmed. Quitting TTL stops the service but leaves the pairing in place.
+3. Review your CSS and Figma document history. Pair again only on a trusted device.
 
-## Проверка загрузки
+## Verify a download
 
-Скачивайте приложение только из [релизов проекта](https://github.com/osvalduix/tokens-train/releases). У сборки TTL 0.8.2 нет цифровой подписи издателя. Сравните результат команды с SHA-256 для выбранного релиза. Если значения расходятся, не запускайте файл.
+Download the app only from [project releases](https://github.com/osvalduix/tokens-train/releases). TTL 0.8.2 has no publisher signature. Compare the command output with the SHA-256 listed for your release. If they differ, do not run the file.
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Tokens-Train-Local.exe'
 ```
 
-Совпадение контрольной суммы помогает сверить файл с опубликованным образцом. Оно не подтверждает личность издателя.
+A matching checksum helps verify that the file matches the published copy. It does not establish the publisher's identity.

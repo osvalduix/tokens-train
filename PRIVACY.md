@@ -1,42 +1,44 @@
-# Tokens Train · Конфиденциальность
+# Tokens Train · Privacy
 
-Эта страница описывает плагин Tokens Train для Figma и дополнительное приложение Tokens Train Local (TTL) для Windows. Вы выбираете, какие функции использовать. У проекта нет собственного облачного сервиса для обработки файлов, системы аналитики, рекламных трекеров или автоматической отправки отчётов об ошибках.
+**English** · [Русский](./PRIVACY.ru.md)
 
-## Переменные Figma
+This policy covers the Tokens Train Figma plugin and the optional Tokens Train Local (TTL) Windows app. You choose which features to use. We run no cloud service for processing files and use no built-in analytics, advertising trackers or automatic crash reports.
 
-Плагин запрашивает локальные коллекции и переменные текущего документа, в том числе имена, идентификаторы, ключи, режимы, значения, ссылки, области применения и CSS-имена из Web Code Syntax. Эти данные нужны для сопоставления переменных и построения CSS. Плагин не запрашивает содержимое слоёв, изображения или профиль пользователя.
+## Figma variables
 
-При переносе значений в Figma изменения сохраняются в открытом документе и доступны согласно его настройкам доступа. Автосинхронизация с GitHub включается отдельно и может менять значения в Figma и создавать коммиты, пока плагин открыт.
+The plugin requests local collections and variables in the current document, including names, IDs, keys, modes, values, references, scopes and CSS names from Web Code Syntax. It uses these to match variables and generate CSS. It does not request layer contents, images or your user profile.
 
-## Работа с CSS
+Changes you apply to Figma become part of the open document and follow its sharing settings. Optional GitHub auto-sync can update Figma values and create commits while the plugin is open.
 
-- **Создать CSS.** Плагин формирует текст в памяти. При копировании CSS попадает в системный буфер обмена, при скачивании — в выбранное место на устройстве. Для генерации не требуется аккаунт GitHub или TTL.
-- **Открыть CSS вручную.** Плагин читает имя и полное содержимое выбранного файла в память. При изменении CSS он предлагает скачать копию. Исходный файл не перезаписывается. Уберите копию в интерфейсе или закройте плагин, чтобы закончить работу с ней.
-- **Локальная синхронизация с TTL.** Через HTTP на `localhost:47832` приложение передаёт плагину полный путь, текст выбранного CSS, идентификатор версии файла, версию TTL и состояние разрешения записи. Пока открыта локальная вкладка с активным подключением, плагин периодически запрашивает файл для сравнения. Для записи он отправляет выбранные замены в TTL. В других режимах возможна проверка доступности ранее подключённого приложения без чтения CSS.
-- **GitHub.** Плагин обращается по HTTPS к `api.github.com`. Запрос содержит указанные репозиторий, ветку и путь. Для сравнения загружается весь CSS. Запись отправляет обновлённый файл целиком и создаёт коммит в выбранной ветке. Доступ к файлу и истории коммитов определяется настройками репозитория. Не размещайте секреты в файле токенов.
+## CSS workflows
 
-## Настройки и ключи
+- **Generate CSS.** The plugin builds text in memory. Copying puts it on the system clipboard. Downloading saves it to your device. Generation requires neither a GitHub account nor TTL.
+- **Open CSS manually.** The plugin reads the selected file's name and full contents into memory. It offers a new download for CSS changes and leaves the original untouched. Remove the copy in the plugin or close the plugin to end the session.
+- **Local sync with TTL.** Over HTTP at `localhost:47832`, TTL sends the full file path, CSS contents, file version identifier, app version and write permission status to the plugin. While the connected local tab is open, the plugin periodically requests the file for comparison. To write changes, it sends selected replacements to TTL. Other modes may check whether a previously paired app is available without reading the CSS.
+- **GitHub.** The plugin contacts `api.github.com` over HTTPS with your repository, branch and path. It downloads the entire CSS file for comparison. Writing sends the full updated file and creates a commit on the selected branch. Repository settings govern access to files and commit history. Keep secrets out of token files.
 
-Плагин использует локальное хранилище Figma `clientStorage` для языка, параметров сравнения, последней согласованной базы значений и ключа подключения к TTL. Ручной импорт не создаёт постоянную базу значений для загруженной копии. Базы сравнений могут сохраняться после отключения TTL. Автоматический срок их удаления не задан.
+## Settings and credentials
 
-**GitHub token** используется в памяти текущего сеанса. Он передаётся GitHub в заголовке авторизации для записи, для чтения с ключом и при автосинхронизации. Плагин не записывает его в сохранённые настройки и не передаёт TTL. Для обычного чтения публичного CSS ключ не требуется. Закрытие плагина завершает сеанс. Для аннулирования ключа удалите его в [настройках GitHub](https://github.com/settings/personal-access-tokens).
+The plugin uses Figma's local `clientStorage` for language, comparison settings, the last set of matching values and the TTL pairing key. Manual imports do not create a persistent comparison baseline for the copy. Other baselines can remain after disconnecting TTL and have no automatic expiration.
 
-**TTL** сохраняет путь и ключ связи в `%LOCALAPPDATA%\FlowCompanion\settings.bin` под защитой Windows DPAPI для текущего пользователя. Язык приложения хранится отдельно в `settings.bin.lang`. Ключ на стороне Figma хранится в `clientStorage` без дополнительного шифрования со стороны плагина. Право записи сбрасывается при выходе из TTL. Закрытие окна крестиком сворачивает приложение в трей.
+**GitHub tokens** stay in memory for the current plugin session. The plugin sends the token to GitHub in the authorization header for writes, authenticated reads and auto-sync. It never saves the token in preferences or sends it to TTL. Public CSS normally requires no token. Closing the plugin ends the session. To revoke the token, delete it in [GitHub settings](https://github.com/settings/personal-access-tokens).
 
-Код подключения действует до пяти минут и используется один раз. При копировании через TTL приложение просит Windows исключить код из стандартной истории и облачной синхронизации буфера. TTL пытается очистить свою копию через 60 секунд или раньше после использования, если буфер не изменился. Сторонние менеджеры буфера могут иметь собственную историю.
+**TTL** stores the path and pairing key in `%LOCALAPPDATA%\FlowCompanion\settings.bin`, protected by Windows DPAPI for the current user. The language preference lives separately in `settings.bin.lang`. The plugin stores its key in Figma's `clientStorage` without additional encryption by the plugin. Write permission resets when TTL quits. Closing the window minimizes TTL to the system tray.
 
-## Как прекратить доступ и удалить данные
+The single-use pairing code expires after five minutes. When you copy it in TTL, the app asks Windows to exclude it from clipboard history and cloud sync. TTL tries to clear the code after 60 seconds or sooner after use if the clipboard has not changed. Third-party clipboard managers may keep their own history.
 
-1. Для локальной связи нажмите **Отозвать доступ** в TTL или **Разорвать связь** в плагине при запущенном совместимом TTL. Проверьте подтверждение. Если TTL недоступен, повторите действие после запуска. При ручном отзыве в TTL удалите недействительную привязку и в плагине.
-2. **Убрать файл** в TTL очищает выбранный путь. Для удаления настроек TTL полностью выйдите из приложения через трей и удалите указанные выше файлы настроек. Это не удаляет исходный CSS.
-3. Удалите ненужные скачанные копии и при необходимости очистите буфер обмена. Данные в Figma, локальном хранилище клиента и репозитории управляются отдельно. Отзыв ключа не удаляет историю коммитов или ранее сохранённые документы.
+## Revoke access and delete data
 
-## Внешние сервисы
+1. Click **Revoke access** in TTL or **Disconnect** in the plugin while a compatible TTL is running. Check for confirmation. If TTL is unavailable, start it and retry. If you revoked access in TTL, also remove the invalid pairing in the plugin.
+2. **Remove file** in TTL clears the selected path. To delete TTL settings, quit from the system tray and delete the settings files named above. This leaves the original CSS intact.
+3. Delete unwanted downloads and clear your clipboard if needed. Manage Figma documents, client storage and repository data separately. Revoking credentials leaves commit history and previously saved documents in place.
 
-После подключения TTL плагин может запрашивать информацию о последнем релизе на GitHub, в том числе при работе только с локальным CSS. Запрос проверки обновлений не содержит CSS, пути, одноразового кода, ключа связи или GitHub-токена. Загрузка TTL открывает GitHub, добровольные чаевые открывают DonationAlerts в браузере. Эти сервисы получают обычные сетевые данные, включая IP-адрес, и обрабатывают их по своим правилам.
+## External services
 
-[Политика Figma](https://www.figma.com/legal/privacy/) · [Политика GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) · [DonationAlerts](https://www.donationalerts.com/)
+After pairing, the plugin may check GitHub for the latest TTL release even when working only with local CSS. The update request excludes CSS, file paths, pairing codes, pairing keys and GitHub tokens. The download link opens GitHub. The optional tip link opens DonationAlerts in your browser. These services receive normal network information, including your IP address, and handle it under their own policies.
 
-## Обратная связь
+[Figma privacy policy](https://www.figma.com/legal/privacy/) · [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) · [DonationAlerts](https://www.donationalerts.com/)
 
-Для вопросов о данных используйте [раздел обращений проекта](https://github.com/osvalduix/tokens-train/issues). Не публикуйте ключи, коды подключения, личные данные или содержимое закрытых проектов. Если вопрос требует приватного обсуждения, следуйте [инструкции по безопасности](./SECURITY.md).
+## Contact
+
+For data questions, use [project issues](https://github.com/osvalduix/tokens-train/issues). Never post keys, pairing codes, personal information or private project contents. For private matters, follow the [security reporting instructions](./SECURITY.md).
